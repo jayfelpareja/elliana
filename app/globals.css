@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mist: #eef0fb;
+  --color-ink: #26234f;
+  --color-iris: #6a5be2;
+  --color-blush: #f6b3cd;
+  --color-aqua: #a8e4ea;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Urbanist Variable", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-mist text-ink font-sans antialiased; overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--color-iris); outline-offset: 3px; }
+
+.display { font-family: var(--font-display); font-weight: 250; letter-spacing: -0.025em; line-height: 1.05; }
+
+/* Frosted glass, used only for controls that float above content. */
+.pill {
+  border-radius: 999px; padding: 0.55rem 1.15rem; font-weight: 500; font-size: 0.95rem;
+  background: rgb(255 255 255 / 0.65); backdrop-filter: blur(14px);
+  border: 1px solid rgb(255 255 255 / 0.9); white-space: nowrap;
+  transition: background-color .25s, color .25s;
+}
+.pill:hover { background: #fff; color: var(--color-iris); }
+
+/* Slowly drifting colour behind the portrait. */
+.aurora {
+  position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate3d(8vw, 5vh, 0) scale(1.15); } }
+
+/* Shown wherever a photo hasn't been added yet. */
+.empty {
+  background: radial-gradient(circle at 28% 24%, #fff 0, transparent 42%),
+    linear-gradient(140deg, var(--color-blush), #d3cdfa 52%, var(--color-aqua));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aurora { animation: none; }
+}
